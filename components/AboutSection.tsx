@@ -31,12 +31,15 @@ const AboutSection = () => {
   return (
     <section
       id="about"
-      className="relative mt-10 py-10 scroll-mt-20"
+      className="relative w-full mt-10 py-16 scroll-mt-20 overflow-hidden"
     >
-      {/* Background decoration */}
+      {/* Full width background decoration */}
       <div className="absolute top-1/3 -left-32 w-72 h-72 bg-purple-600/10 blur-[120px] rounded-full pointer-events-none" />
 
-      <div className="relative z-10">
+      <div className="absolute bottom-0 right-0 w-96 h-72 bg-pink-600/[0.06] blur-[120px] rounded-full pointer-events-none" />
+
+      {/* Content container */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-5 md:px-8">
 
         {/* Section heading */}
         <motion.div
@@ -55,7 +58,10 @@ const AboutSection = () => {
           </div>
 
           <h2 className="text-center text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white">
-            About <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Me.</span>
+            About{" "}
+            <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              Me.
+            </span>
           </h2>
 
           <p className="text-center text-gray-500 mt-5 max-w-xl mx-auto leading-7">
@@ -136,15 +142,19 @@ const AboutSection = () => {
                 <button
                   key={item.id}
                   onClick={() => setActiveTab(item.id)}
-                  className={`relative flex items-center gap-2 pb-4 px-2 text-sm sm:text-base transition-colors duration-300 ${activeTab === item.id
+                  className={`relative flex items-center gap-2 pb-4 px-2 text-sm sm:text-base transition-colors duration-300 ${
+                    activeTab === item.id
                       ? "text-white"
                       : "text-gray-500 hover:text-gray-300"
-                    }`}
+                  }`}
                 >
-                  <span className={`text-xs ${activeTab === item.id
-                      ? "text-pink-400"
-                      : "text-gray-600"
-                    }`}>
+                  <span
+                    className={`text-xs ${
+                      activeTab === item.id
+                        ? "text-pink-400"
+                        : "text-gray-600"
+                    }`}
+                  >
                     {item.number}
                   </span>
 
@@ -175,7 +185,6 @@ const AboutSection = () => {
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.25 }}
                 >
-
                   {/* Skills */}
                   {activeTab === "skills" && (
                     <div className="flex flex-wrap gap-3">
@@ -259,7 +268,6 @@ const AboutSection = () => {
                       </p>
                     </div>
                   )}
-
                 </motion.div>
               </AnimatePresence>
             </div>

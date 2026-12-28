@@ -103,14 +103,14 @@ const ProjectCard = ({
           {/* Project actions */}
           <div className="absolute inset-0 flex items-center justify-center gap-3 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300">
 
-            {(id === 1 || id === 3 || id === 6) && (
+            {(id === 3 || id === 5 || id === 7) && (
               <button
                 type="button"
                 aria-label="View project screenshots"
                 onClick={() => {
-                  if (id === 1) setPictureModal(true);
-                  if (id === 3) setPictureModal2(true);
-                  if (id === 6) setPictureModal3(true);
+                  if (id === 3) setPictureModal(true);
+                  if (id === 5) setPictureModal2(true);
+                  if (id === 7) setPictureModal3(true);
                 }}
                 className={iconButtonClass}
               >

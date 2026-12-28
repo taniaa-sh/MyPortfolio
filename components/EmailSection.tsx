@@ -19,7 +19,7 @@ const EmailSection = () => {
 
     const formData = new FormData(event.currentTarget);
 
-    // This is the recipient's email address.
+    // Replace with your actual email address.
     const recipient = "YOUR_EMAIL@example.com";
     const subject = String(formData.get("subject") ?? "");
     const message = String(formData.get("message") ?? "");
@@ -73,17 +73,22 @@ const EmailSection = () => {
   return (
     <motion.section
       id="contact"
-      className="relative mt-10 scroll-mt-24 overflow-hidden py-10"
+      className="relative mt-10 w-full scroll-mt-24 overflow-hidden py-16"
       variants={container}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.15 }}
     >
-      {/* Background glow */}
+      {/* Full width background effects */}
       <div className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-purple-600/15 blur-[120px]" />
+
       <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-pink-600/10 blur-[130px]" />
 
-      <div className="relative z-10">
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-600/[0.04] blur-[150px]" />
+
+      {/* Content container */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 md:px-8">
+
         {/* Section heading */}
         <motion.div
           variants={fadeUp}
@@ -112,6 +117,7 @@ const EmailSection = () => {
 
         {/* Main content */}
         <div className="grid items-stretch gap-6 xl:grid-cols-[0.85fr_1.15fr]">
+
           {/* Contact information */}
           <motion.div
             variants={fadeLeft}

@@ -11,17 +11,20 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-[90vh] flex items-center py-20 overflow-hidden"
-    >
+className="relative w-full min-h-[90vh] flex items-center py-20 overflow-hidden"
+>
       {isModalOpen && (
         <HireMeModal setShowModal={() => setIsModalOpen(false)} />
       )}
 
-      {/* Background effects */}
-      <div className="absolute top-10 left-0 w-72 h-72 bg-purple-600/15 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-pink-600/10 blur-[140px] rounded-full pointer-events-none" />
+      {/* Full width background effects */}
+      <div className="absolute top-10 left-0 w-full h-72 bg-purple-600/15 blur-[120px] rounded-full pointer-events-none" />
 
-      <div className="absolute inset-0 opacity-[0.035] pointer-events-none"
+      <div className="absolute bottom-0 right-0 w-full h-96 bg-pink-600/10 blur-[140px] rounded-full pointer-events-none" />
+
+      {/* Full width background grid */}
+      <div
+        className="absolute inset-0 opacity-[0.035] pointer-events-none"
         style={{
           backgroundImage:
             "linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px)",
@@ -29,8 +32,8 @@ export default function HeroSection() {
         }}
       />
 
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-14 items-center w-full">
-
+      {/* Content container */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-14 items-center">
         {/* Content */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -96,10 +99,12 @@ export default function HeroSection() {
               <p className="text-2xl font-bold text-white">2+</p>
               <p className="text-xs text-gray-500 mt-1">Years experience</p>
             </div>
+
             <div>
               <p className="text-2xl font-bold text-white">React</p>
               <p className="text-xs text-gray-500 mt-1">Core technology</p>
             </div>
+
             <div>
               <p className="text-2xl font-bold text-white">UI/UX</p>
               <p className="text-xs text-gray-500 mt-1">Design focused</p>
@@ -128,6 +133,7 @@ export default function HeroSection() {
                 sizes="(max-width: 768px) 256px, 390px"
                 className="object-cover"
               />
+
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B0912]/50 to-transparent" />
             </div>
 

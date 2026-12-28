@@ -19,59 +19,16 @@ interface Project {
 const projectsData: Project[] = [
   {
     id: 1,
-    title: "Cartable Set",
+    title: "BookWise",
     description:
-      "A digital cartable system for Hoshmand Sepehr, managing documents efficiently.",
-    image: "/images/cartable.png",
+      "A digital library platform for discovering books and managing library resources.",
+    image: "/images/library1.png",
     tag: ["All", "Web"],
-    previewModal: true,
+    gitUrl: "https://github.com/taniaa-sh/library",
+    previewUrl: "https://tani-library.vercel.app/",
   },
   {
     id: 2,
-    title: "Hooshmand Sepehr",
-    description:
-      "Official website for Hoshmand Sepehr, showcasing company services and portfolio.",
-    image: "/images/hoshmandSepehr.png",
-    tag: ["All", "Web"],
-    previewUrl: "https://stsepehr.ir/",
-  },
-  {
-    id: 3,
-    title: "Admin Panel",
-    description:
-      "An internal management platform with a user-friendly interface and administrative tools.",
-    image: "/images/panel.png",
-    tag: ["All", "Web"],
-  },
-  {
-    id: 4,
-    title: "Set",
-    description:
-      "A responsive banking web platform featuring multimedia content and integrated video support.",
-    image: "/images/set.png",
-    tag: ["All", "Web"],
-    previewUrl: "https://set.bsi.ir/",
-  },
-  {
-    id: 5,
-    title: "HyperMovie",
-    description:
-      "An online movie platform featuring movie discovery, browsing, and intuitive navigation.",
-    image: "/images/movie.png",
-    tag: ["All", "Web"],
-    gitUrl: "https://github.com/taniaa-sh/HyperMovie",
-  },
-  {
-    id: 6,
-    title: "Ministry of Economy",
-    description:
-      "An administrative platform designed to support efficient workflows and internal management.",
-    image: "/images/eghtesad.png",
-    tag: ["All", "Web"],
-    previewModal: true,
-  },
-  {
-    id: 7,
     title: "Weather App",
     description:
       "A real-time weather application providing forecasts and weather conditions through an interactive interface.",
@@ -81,14 +38,57 @@ const projectsData: Project[] = [
     previewUrl: "https://weather-conditions.vercel.app/",
   },
   {
-    id: 9,
-    title: "BookWise",
+    id: 3,
+    title: "Cartable Set",
     description:
-      "A digital library platform for discovering books and managing library resources.",
-    image: "/images/library.png",
+      "A digital cartable system for Hoshmand Sepehr, managing documents efficiently.",
+    image: "/images/cartable.png",
     tag: ["All", "Web"],
-    gitUrl: "https://github.com/taniaa-sh/library",
-    previewUrl: "https://tani-library.vercel.app/",
+    previewModal: true,
+  },
+  {
+    id: 4,
+    title: "Hooshmand Sepehr",
+    description:
+      "Official website for Hoshmand Sepehr, showcasing company services and portfolio.",
+    image: "/images/hoshmandSepehr.png",
+    tag: ["All", "Web"],
+    previewUrl: "https://stsepehr.ir/",
+  },
+  {
+    id: 5,
+    title: "Admin Panel",
+    description:
+      "An internal management platform with a user-friendly interface and administrative tools.",
+    image: "/images/panel.png",
+    tag: ["All", "Web"],
+  },
+  {
+    id: 6,
+    title: "Set",
+    description:
+      "A responsive banking web platform featuring multimedia content and integrated video support.",
+    image: "/images/set.png",
+    tag: ["All", "Web"],
+    previewUrl: "https://set.bsi.ir/",
+  },
+  {
+    id: 7,
+    title: "Ministry of Economy",
+    description:
+      "An administrative platform designed to support efficient workflows and internal management.",
+    image: "/images/eghtesad.png",
+    tag: ["All", "Web"],
+    previewModal: true,
+  },
+  {
+    id: 8,
+    title: "HyperMovie",
+    description:
+      "An online movie platform featuring movie discovery, browsing, and intuitive navigation.",
+    image: "/images/movie.png",
+    tag: ["All", "Web"],
+    gitUrl: "https://github.com/taniaa-sh/HyperMovie",
   },
 ];
 
@@ -96,12 +96,15 @@ const ProjectSection = () => {
   return (
     <section
       id="projects"
-      className="relative py-10 scroll-mt-20"
+      className="relative w-full py-16 scroll-mt-20 overflow-hidden"
     >
-      {/* Background decoration */}
+      {/* Full width background decoration */}
       <div className="absolute -right-32 top-1/4 w-80 h-80 bg-pink-600/10 rounded-full blur-[130px] pointer-events-none" />
 
-      <div className="relative z-10">
+      <div className="absolute -left-32 bottom-0 w-80 h-80 bg-purple-600/[0.08] rounded-full blur-[130px] pointer-events-none" />
+
+      {/* Content container */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-5 md:px-8">
 
         {/* Heading */}
         <motion.div
@@ -174,7 +177,6 @@ const ProjectSection = () => {
             </motion.div>
           ))}
         </div>
-
       </div>
     </section>
   );

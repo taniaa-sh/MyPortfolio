@@ -23,7 +23,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <body
         className={`${iranYekan.className} antialiased !bg-[#121212] min-h-screen`}
       >
-        <main className="max-w-[1580px] mx-auto">
+        <main className="mx-auto">
           {children}
         </main>
 
