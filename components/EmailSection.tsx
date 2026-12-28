@@ -292,7 +292,7 @@ const EmailSection = () => {
 
                 <button
                   type="submit"
-                  className="group relative flex w-full items-center justify-center gap-3 overflow-hidden rounded-xl bg-gradient-to-r from-purple-600 via-purple-500 to-pink-500 px-6 py-4 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(168,85,247,0.2)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_35px_rgba(168,85,247,0.35)] active:translate-y-0"
+                  className="group cursor-pointer relative flex w-full items-center justify-center gap-3 overflow-hidden rounded-xl bg-gradient-to-r from-purple-600 via-purple-500 to-pink-500 px-6 py-4 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(168,85,247,0.2)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_35px_rgba(168,85,247,0.35)] active:translate-y-0"
                 >
                   <span className="absolute inset-0 translate-x-[-100%] bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-[100%]" />
 
