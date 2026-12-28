@@ -20,7 +20,7 @@ const EmailSection = () => {
     const formData = new FormData(event.currentTarget);
 
     // Replace with your actual email address.
-    const recipient = "YOUR_EMAIL@example.com";
+    const recipient = "taniashafiee78@gmail.com";
     const subject = String(formData.get("subject") ?? "");
     const message = String(formData.get("message") ?? "");
     const senderEmail = String(formData.get("email") ?? "");
