@@ -8,10 +8,10 @@ export default function Home() {
   return (
     <main className="flex min-h-screen flex-col overflow-x-hidden">
       <Navbar />
-        <HeroSection />
-        <AboutSection />
-        <ProjectSection />
-        <EmailSection />
+      <HeroSection />
+      <AboutSection />
+      <ProjectSection />
+      <EmailSection />
     </main>
   );
 }
