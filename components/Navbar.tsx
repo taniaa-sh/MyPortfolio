@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import NavLink from "./NavLink";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/solid";
+import NavLink from "./NavLink";
 import MenuOverlay from "./MenuOverlay";
 
 const navLinkItems = [
@@ -23,47 +23,70 @@ const navLinkItems = [
 ];
 
 function Navbar() {
-  const [navbarOpen, setNavbarOpen] = useState<boolean>(false);
+  const [navbarOpen, setNavbarOpen] = useState(false);
 
   return (
     <nav
       className="
-        fixed top-0 left-0 right-0 z-50 
-        bg-gray-800 md:bg-gray-500/50 md:backdrop-blur-[5px] 
-        shadow-sm md:border-b border-pink-300
+        fixed top-0 left-0 right-0 z-50
+        bg-[#110D1B]/85 backdrop-blur-xl
+        border-b border-purple-400/15
+        shadow-[0_4px_30px_rgba(0,0,0,0.2)]
       "
     >
-      <div className="flex flex-wrap items-center justify-between mx-auto px-4 py-2">
-        <div className="block md:hidden mobile-menu">
-          {!navbarOpen ? (
-            <button
-              onClick={() => setNavbarOpen(true)}
-              className="text-slate-200 flex items-center px-3 py-2 hover:text-white hover:border-white cursor-pointer"
-            >
-              <Bars3Icon className="h-5 w-5" />
-            </button>
-          ) : (
-            <button
-              onClick={() => setNavbarOpen(false)}
-              className="text-slate-200 flex items-center px-3 py-2 hover:text-white hover:border-white cursor-pointer"
-            >
-              <XMarkIcon className="h-5 w-5" />
-            </button>
-          )}
-        </div>
+      <div className="relative flex items-center justify-between max-w-7xl mx-auto px-5 md:px-8 py-3">
 
-        <div
-          className="menu hidden md:block md:w-auto mx-auto pr-60"
-          id="navbar"
+        {/* Logo / Brand */}
+        <a
+          href="/"
+          className="
+            text-xl font-bold tracking-tight
+            text-white
+            hover:text-purple-300 transition-colors
+          "
         >
-          <ul className="flex p-4 md:p-0 md:flex-row md:space-x-8 !mt-0">
+          <span className="text-purple-400">T</span>
+          <span className="text-pink-400">.</span>
+        </a>
+
+        {/* Desktop Navigation */}
+        <div className="hidden md:block">
+          <ul className="flex items-center gap-10">
             {navLinkItems.map((item) => (
-              <li className="inline-block" key={item.title}>
-                <NavLink href={item.href} title={item.title} />
+              <li key={item.title}>
+                <NavLink
+                  href={item.href}
+                  title={item.title}
+                />
               </li>
             ))}
           </ul>
         </div>
+
+        {/* Mobile Menu Button */}
+        <button
+          type="button"
+          aria-label={navbarOpen ? "Close menu" : "Open menu"}
+          aria-expanded={navbarOpen}
+          onClick={() => setNavbarOpen((prev) => !prev)}
+          className="
+            md:hidden flex items-center justify-center
+            w-10 h-10 rounded-xl
+            bg-white/[0.04]
+            border border-white/[0.08]
+            text-gray-300
+            hover:text-pink-300
+            hover:border-purple-400/30
+            hover:bg-purple-500/10
+            transition-all duration-300
+          "
+        >
+          {navbarOpen ? (
+            <XMarkIcon className="w-5 h-5" />
+          ) : (
+            <Bars3Icon className="w-5 h-5" />
+          )}
+        </button>
       </div>
 
       <MenuOverlay

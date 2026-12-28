@@ -4,6 +4,7 @@ import {
   CodeBracketIcon,
   EyeIcon,
   PlayIcon,
+  ArrowUpRightIcon,
 } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { useState } from "react";
@@ -34,19 +35,17 @@ const ProjectCard = ({
   previewModal,
   id,
 }: ProjectCardProps) => {
-  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-  const [pictureModal, setPictureModal] = useState<boolean>(false);
-  const [pictureModal2, setPictureModal2] = useState<boolean>(false);
-  const [pictureModal3, setPictureModal3] = useState<boolean>(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [pictureModal, setPictureModal] = useState(false);
+  const [pictureModal2, setPictureModal2] = useState(false);
+  const [pictureModal3, setPictureModal3] = useState(false);
 
   const iconButtonClass =
-    "relative flex items-center justify-center h-10 w-10 md:h-14 md:w-14 rounded-full border-3 border-white hover:border-pink-500 group/link cursor-pointer transition-colors duration-300";
-
-  const iconClass =
-    "h-6 w-6 md:h-8 md:w-8 text-white group-hover/link:text-pink-500 transition-colors duration-300";
+    "flex items-center justify-center w-11 h-11 rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-white hover:bg-purple-600 hover:border-purple-400 hover:scale-110 transition-all duration-300";
 
   return (
     <>
+      {/* Video preview */}
       {hasVideo && videoSrc && (
         <VideoModal
           isOpen={isModalOpen}
@@ -55,6 +54,7 @@ const ProjectCard = ({
         />
       )}
 
+      {/* Image previews */}
       {pictureModal && (
         <PictureModal
           onClose={() => setPictureModal(false)}
@@ -78,47 +78,43 @@ const ProjectCard = ({
         />
       )}
 
-      <div className="w-full overflow-hidden">
-        <div className="relative h-60 md:h-80 group rounded-t-2xl !overflow-hidden">
+      <article className="group relative h-full rounded-2xl overflow-hidden bg-[#171222] border border-white/[0.08] hover:border-purple-400/40 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(124,58,237,0.12)]">
+
+        {/* Project image */}
+        <div className="relative aspect-[16/10] overflow-hidden bg-[#21182F]">
           <Image
             src={imgUrl}
-            alt="project"
-            className="!w-full !h-full object-fill"
-            width={500}
-            height={500}
+            alt={`${title} project preview`}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
 
-          <div
-            className="items-center justify-center overlay absolute top-0 left-0 w-full h-full bg-[#181818]/40 flex md:hidden md:group-hover:flex transition-all duration-500"
-            style={{ backdropFilter: "blur(2px)" }}
-          >
-            {id === 3 && (
-              <button
-                type="button"
-                onClick={() => setPictureModal2(true)}
-                className={iconButtonClass}
-              >
-                <EyeIcon className={iconClass} />
-              </button>
-            )}
+          {/* Image overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B0912]/80 via-[#0B0912]/10 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
 
-            {id === 6 && (
-              <button
-                type="button"
-                onClick={() => setPictureModal3(true)}
-                className={iconButtonClass}
-              >
-                <EyeIcon className={iconClass} />
-              </button>
-            )}
+          {/* Project number */}
+          <div className="absolute top-4 left-4 px-3 py-1.5 rounded-lg bg-black/40 backdrop-blur-md border border-white/10">
+            <span className="text-xs tracking-widest text-white">
+              PROJECT / {String(id).padStart(2, "0")}
+            </span>
+          </div>
 
-            {id === 1 && (
+          {/* Project actions */}
+          <div className="absolute inset-0 flex items-center justify-center gap-3 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300">
+
+            {(id === 1 || id === 3 || id === 6) && (
               <button
                 type="button"
-                onClick={() => setPictureModal(true)}
+                aria-label="View project screenshots"
+                onClick={() => {
+                  if (id === 1) setPictureModal(true);
+                  if (id === 3) setPictureModal2(true);
+                  if (id === 6) setPictureModal3(true);
+                }}
                 className={iconButtonClass}
               >
-                <EyeIcon className={iconClass} />
+                <EyeIcon className="w-5 h-5" />
               </button>
             )}
 
@@ -127,19 +123,21 @@ const ProjectCard = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 href={gitUrl}
-                className={`${iconButtonClass} !mr-2`}
+                aria-label="View GitHub repository"
+                className={iconButtonClass}
               >
-                <CodeBracketIcon className={iconClass} />
+                <CodeBracketIcon className="w-5 h-5" />
               </Link>
             )}
 
-            {hasVideo && (
+            {hasVideo && videoSrc && (
               <button
                 type="button"
+                aria-label="Play project video"
                 onClick={() => setIsModalOpen(true)}
-                className={`${iconButtonClass} !mr-2`}
+                className={iconButtonClass}
               >
-                <PlayIcon className={iconClass} />
+                <PlayIcon className="w-5 h-5" />
               </button>
             )}
 
@@ -148,22 +146,74 @@ const ProjectCard = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 href={previewUrl}
+                aria-label="Open live project"
                 className={iconButtonClass}
               >
-                <EyeIcon className={iconClass} />
+                <ArrowUpRightIcon className="w-5 h-5" />
               </Link>
             )}
           </div>
+
+          {/* Bottom category */}
+          <div className="absolute bottom-4 left-4">
+            <span className="text-xs font-medium tracking-wider text-purple-200 bg-purple-500/20 border border-purple-400/20 rounded-full px-3 py-1.5 backdrop-blur-md">
+              Web Application
+            </span>
+          </div>
         </div>
 
-        <div className="text-white rounded-b-xl bg-[#181818] py-6 px-4">
-          <h5 className="font-xl font-semibold !mb-2 text-pink-400">
-            {title}
-          </h5>
+        {/* Project details */}
+        <div className="p-6 sm:p-7">
 
-          <p className="text-[#ADB7BE]">{description}</p>
+          <div className="flex items-start justify-between gap-4">
+            <h3 className="text-xl font-semibold text-white group-hover:text-purple-300 transition-colors duration-300">
+              {title}
+            </h3>
+
+            <span className="text-purple-400 text-xl group-hover:text-pink-400 transition-colors">
+              ↗
+            </span>
+          </div>
+
+          <p className="text-sm text-gray-400 leading-7 mt-3 min-h-[72px]">
+            {description}
+          </p>
+
+          {/* Footer */}
+          <div className="flex items-center justify-between gap-3 mt-6 pt-5 border-t border-white/[0.08]">
+            <span className="text-xs text-gray-500 tracking-wider uppercase">
+              Featured project
+            </span>
+
+            <div className="flex items-center gap-4">
+              {previewUrl && (
+                <Link
+                  href={previewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs sm:text-sm text-purple-300 hover:text-pink-400 transition-colors"
+                >
+                  Live Preview ↗
+                </Link>
+              )}
+
+              {previewModal && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (id === 1) setPictureModal(true);
+                    if (id === 3) setPictureModal2(true);
+                    if (id === 6) setPictureModal3(true);
+                  }}
+                  className="text-xs sm:text-sm text-pink-300 hover:text-white transition-colors"
+                >
+                  Screenshots <EyeIcon className="inline w-4 h-4 ml-1" />
+                </button>
+              )}
+            </div>
+          </div>
         </div>
-      </div>
+      </article>
     </>
   );
 };

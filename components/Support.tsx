@@ -19,84 +19,43 @@ interface ChatResponse {
   message?: string;
 }
 
+const formatDate = () => {
+  const now = new Date();
+
+  return (
+    now.toTimeString().slice(0, 5) +
+    " - " +
+    now.toLocaleDateString("fa-IR")
+  );
+};
+
 const Support = () => {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
 
-  const [isTyping, setIsTyping] = useState<boolean>(false);
-  const [message, setMessage] = useState<string>("");
+  const [isTyping, setIsTyping] = useState(false);
+  const [message, setMessage] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
 
   useEffect(() => {
-    const now = new Date();
-
     setMessages([
       {
         id: crypto.randomUUID(),
-        persianDate:
-          now.toTimeString().split(" ")[0].slice(0, 5) +
-          " - " +
-          now.toLocaleDateString("fa-IR"),
+        persianDate: formatDate(),
         type: "AI",
-        content: "Hi 👋 How could I help you ?",
+        content: "Hi 👋 How could I help you?",
       },
     ]);
   }, []);
 
-  const scrollToBottom = (): void => {
+  useEffect(() => {
     if (containerRef.current) {
       containerRef.current.scrollTo({
         top: containerRef.current.scrollHeight,
         behavior: "smooth",
       });
     }
-  };
-
-  const sendMessage = async (): Promise<void> => {
-    const trimmed = message.trim();
-
-    if (!trimmed || trimmed.length > 100) return;
-
-    const now = new Date();
-
-    const formattedTime =
-      now.toTimeString().split(" ")[0].slice(0, 5) +
-      " - " +
-      now.toLocaleDateString("fa-IR");
-
-    const userMessage: Message = {
-      id: crypto.randomUUID(),
-      persianDate: formattedTime,
-      type: "USER",
-      content: trimmed,
-    };
-
-    setMessages((prev) => [...prev, userMessage]);
-    setMessage("");
-    setIsTyping(true);
-    scrollToBottom();
-
-    try {
-      const reply = await sendGPTMessage(trimmed);
-
-      const replyDate = new Date();
-
-      const botMessage: Message = {
-        id: crypto.randomUUID(),
-        persianDate:
-          replyDate.toTimeString().split(" ")[0].slice(0, 5) +
-          " - " +
-          replyDate.toLocaleDateString("fa-IR"),
-        type: "AI",
-        content: reply,
-      };
-
-      setMessages((prev) => [...prev, botMessage]);
-
-      setTimeout(scrollToBottom, 200);
-    } finally {
-      setIsTyping(false);
-    }
-  };
+  }, [messages, isTyping]);
 
   const sendGPTMessage = async (message: string): Promise<string> => {
     const res = await fetch("/api/chat", {
@@ -107,6 +66,10 @@ const Support = () => {
       body: JSON.stringify({ message }),
     });
 
+    if (!res.ok) {
+      throw new Error("Failed to get response");
+    }
+
     const data: ChatResponse = await res.json();
 
     return (
@@ -116,95 +79,320 @@ const Support = () => {
     );
   };
 
-  return (
-    <div className="w-full flex items-center justify-center text-white">
-      <div className="flex flex-col w-[600px] rounded-lg border border-purple-700 overflow-hidden">
-        <div className="w-full bg-purple-700 py-4 px-6 flex justify-between items-center">
-          <div className="flex gap-2 items-center">
-            <Image
-              src="/images/chatBot.png"
-              width={24}
-              height={24}
-              alt="icon"
-            />
+  const sendMessage = async () => {
+    const trimmed = message.trim();
 
-            <p className="text-white text-lg font-bold">Support</p>
+    if (!trimmed || trimmed.length > 100 || isTyping) return;
+
+    const userMessage: Message = {
+      id: crypto.randomUUID(),
+      persianDate: formatDate(),
+      type: "USER",
+      content: trimmed,
+    };
+
+    setMessages((prev) => [...prev, userMessage]);
+    setMessage("");
+    setIsTyping(true);
+
+    try {
+      const reply = await sendGPTMessage(trimmed);
+
+      const botMessage: Message = {
+        id: crypto.randomUUID(),
+        persianDate: formatDate(),
+        type: "AI",
+        content: reply,
+      };
+
+      setMessages((prev) => [...prev, botMessage]);
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: crypto.randomUUID(),
+          persianDate: formatDate(),
+          type: "AI",
+          content:
+            "Sorry, something went wrong. Please try again later.",
+        },
+      ]);
+    } finally {
+      setIsTyping(false);
+      inputRef.current?.focus();
+    }
+  };
+
+  return (
+    <div className="w-full min-h-[calc(100vh-80px)] flex items-center justify-center px-4 py-10 text-white">
+
+      {/* Chat Container */}
+      <div
+        className="
+          relative w-full max-w-[650px]
+          rounded-[24px] overflow-hidden
+          border border-purple-400/20
+          bg-[#110D1B]
+          shadow-[0_20px_80px_rgba(0,0,0,0.4)]
+        "
+      >
+        {/* Background Glow */}
+        <div className="absolute -top-32 -right-20 w-72 h-72 bg-purple-600/10 rounded-full blur-[100px] pointer-events-none" />
+
+        {/* Header */}
+        <div
+          className="
+            relative flex items-center justify-between
+            px-5 sm:px-7 py-5
+            border-b border-white/[0.07]
+            bg-white/[0.02]
+          "
+        >
+          <div className="flex items-center gap-3">
+
+            <div
+              className="
+                relative flex items-center justify-center
+                w-12 h-12 rounded-2xl
+                bg-gradient-to-br from-purple-500/20 to-pink-500/10
+                border border-purple-400/20
+              "
+            >
+              <Image
+                src="/images/chatBot.png"
+                width={28}
+                height={28}
+                alt="AI assistant"
+              />
+
+              <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-green-400 border-2 border-[#110D1B]" />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <h1 className="text-lg font-bold text-white">
+                Support Assistant
+              </h1>
+
+              <div className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
+                <span className="text-xs text-gray-400">
+                  Online and ready to help
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            className="
+              hidden sm:flex items-center gap-2
+              px-3 py-1.5 rounded-full
+              bg-purple-500/10 border border-purple-400/15
+            "
+          >
+            <span className="text-xs text-purple-300">
+              AI Powered
+            </span>
           </div>
         </div>
 
-        <div className="w-full py-6 px-6 flex flex-col gap-6 bg-zinc-900">
+        {/* Chat Body */}
+        <div className="relative p-4 sm:p-6">
+
+          {/* Messages */}
           <div
             ref={containerRef}
-            className="w-full h-[400px] flex flex-col gap-2 overflow-y-auto px-3"
+            className="
+              w-full h-[400px] sm:h-[450px]
+              flex flex-col gap-5
+              overflow-y-auto
+              px-1 sm:px-2 py-3
+              scrollbar-thin scrollbar-thumb-purple-500/30
+            "
           >
-            {messages.map((item) => (
-              <div
-                key={item.id}
-                className={`w-full flex flex-col ${
-                  item.type === "USER" ? "items-start" : "items-end"
-                } gap-1`}
-              >
-                <p
-                  className={`text-sm leading-6 px-3 py-2 break-words max-w-[90%] ${
-                    item.type === "USER"
-                      ? "bg-purple-600 text-white"
-                      : "bg-zinc-800 border border-zinc-600 text-white"
-                  }`}
-                  style={{
-                    borderRadius:
-                      item.type === "USER"
-                        ? "10px 10px 0px 10px"
-                        : "0px 10px 10px 10px",
-                  }}
+            {messages.map((item) => {
+              const isUser = item.type === "USER";
+
+              return (
+                <div
+                  key={item.id}
+                  className={`
+                    w-full flex flex-col gap-2
+                    ${isUser ? "items-end" : "items-start"}
+                  `}
                 >
-                  {item.content}
-                </p>
+                  {/* Message Header */}
+                  <div
+                    className={`
+                      flex items-center gap-2
+                      ${isUser ? "flex-row-reverse" : "flex-row"}
+                    `}
+                  >
+                    {!isUser && (
+                      <div className="w-6 h-6 rounded-lg bg-purple-500/15 flex items-center justify-center">
+                        <Image
+                          src="/images/chatBot.png"
+                          width={15}
+                          height={15}
+                          alt="AI"
+                        />
+                      </div>
+                    )}
 
-                <div className="flex gap-1 text-xs text-gray-400">
-                  <p>{item.persianDate}</p>
+                    <span className="text-xs text-gray-500">
+                      {isUser ? "You" : "Assistant"}
+                    </span>
+                  </div>
 
-                  <Image
-                    src="/images/Unread.svg"
-                    width={16}
-                    height={16}
-                    alt="seen"
-                  />
+                  {/* Message Bubble */}
+                  <div
+                    className={`
+                      max-w-[88%] sm:max-w-[80%]
+                      px-4 py-3
+                      text-sm leading-7 break-words whitespace-pre-wrap
+                      ${isUser
+                        ? `
+                            bg-gradient-to-br from-purple-600 to-purple-700
+                            text-white
+                            rounded-2xl rounded-br-sm
+                            shadow-[0_4px_20px_rgba(139,92,246,0.15)]
+                          `
+                        : `
+                            bg-white/[0.045]
+                            border border-white/[0.07]
+                            text-gray-200
+                            rounded-2xl rounded-bl-sm
+                          `
+                      }
+                    `}
+                  >
+                    {item.content}
+                  </div>
+
+                  {/* Message Time */}
+                  <span className="text-[10px] text-gray-500 px-1">
+                    {item.persianDate}
+                  </span>
+                </div>
+              );
+            })}
+
+            {/* Typing Indicator */}
+            {isTyping && (
+              <div className="flex flex-col items-start gap-2">
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 rounded-lg bg-purple-500/15 flex items-center justify-center">
+                    <Image
+                      src="/images/chatBot.png"
+                      width={15}
+                      height={15}
+                      alt="AI"
+                    />
+                  </div>
+
+                  <span className="text-xs text-gray-500">
+                    Assistant is typing
+                  </span>
+                </div>
+
+                <div className="
+                  flex items-center gap-1.5
+                  px-5 py-4 rounded-2xl rounded-bl-sm
+                  bg-white/[0.045] border border-white/[0.07]
+                ">
+                  {[0, 1, 2].map((item) => (
+                    <span
+                      key={item}
+                      className="w-2 h-2 rounded-full bg-purple-400 animate-bounce"
+                      style={{
+                        animationDelay: `${item * 150}ms`,
+                      }}
+                    />
+                  ))}
                 </div>
               </div>
-            ))}
+            )}
           </div>
 
-          <div className="w-full flex justify-evenly gap-2 rounded-lg border border-zinc-700 px-3 py-2 bg-zinc-800">
-            <Image
-              src="/images/Plain.svg"
-              width={16}
-              height={16}
-              alt="send"
-              className={`cursor-pointer ${
-                message ? "opacity-100" : "opacity-40"
-              }`}
-              onClick={() => message && sendMessage()}
-            />
-
+          {/* Input Section */}
+          <div className="
+            mt-5 p-2
+            flex items-center gap-3
+            rounded-2xl
+            bg-white/[0.04]
+            border border-white/[0.09]
+            focus-within:border-purple-400/40
+            focus-within:bg-purple-500/[0.04]
+            transition-all duration-300
+          ">
             <input
+              ref={inputRef}
               type="text"
               placeholder="Write your message..."
-              className="w-full text-sm bg-transparent text-white placeholder-gray-400 focus:outline-none"
+              maxLength={100}
+              disabled={isTyping}
+              className="
+                flex-1 min-w-0
+                px-3 py-2
+                text-sm text-white
+                bg-transparent
+                placeholder:text-gray-500
+                focus:outline-none
+                disabled:opacity-50
+              "
               value={message}
-              onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
-                if (e.key === "Enter") {
+              onChange={(e) => setMessage(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
                   sendMessage();
                 }
               }}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                const value = e.target.value;
-
-                if (value.length <= 100) {
-                  setMessage(value);
-                }
-              }}
             />
+
+            {/* Character Counter */}
+            <span className="hidden sm:block text-[10px] text-gray-500 shrink-0">
+              {message.length}/100
+            </span>
+
+            {/* Send Button */}
+            <button
+              type="button"
+              disabled={!message.trim() || isTyping}
+              onClick={sendMessage}
+              aria-label="Send message"
+              className="
+                flex items-center justify-center
+                w-11 h-11 shrink-0 rounded-xl
+                bg-gradient-to-br from-purple-600 to-purple-500
+                text-white
+                shadow-[0_4px_15px_rgba(139,92,246,0.2)]
+                hover:from-purple-500 hover:to-pink-500
+                hover:shadow-[0_4px_20px_rgba(236,72,153,0.25)]
+                disabled:opacity-30 disabled:cursor-not-allowed
+                transition-all duration-300
+                cursor-pointer
+              "
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M22 2 11 13" />
+                <path d="m22 2-7 20-4-9-9-4Z" />
+              </svg>
+            </button>
           </div>
+
+          {/* Footer */}
+          <p className="mt-4 text-center text-[11px] text-gray-500">
+            Powered by AI · Feel free to ask anything
+          </p>
         </div>
       </div>
     </div>
