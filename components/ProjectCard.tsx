@@ -39,6 +39,7 @@ const ProjectCard = ({
   const [pictureModal, setPictureModal] = useState(false);
   const [pictureModal2, setPictureModal2] = useState(false);
   const [pictureModal3, setPictureModal3] = useState(false);
+  const [pictureModal4, setPictureModal4] = useState(false);
 
   const iconButtonClass =
     "flex items-center justify-center w-11 h-11 rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-white hover:bg-purple-600 hover:border-purple-400 hover:scale-110 transition-all duration-300";
@@ -78,6 +79,14 @@ const ProjectCard = ({
         />
       )}
 
+      {pictureModal4 && (
+        <PictureModal
+          onClose={() => setPictureModal4(false)}
+          isOpen={pictureModal4}
+          isBankyar
+        />
+      )}
+
       <article className="group relative h-full rounded-2xl overflow-hidden bg-[#171222] border border-white/[0.08] hover:border-purple-400/40 transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(124,58,237,0.12)]">
 
         {/* Project image */}
@@ -103,18 +112,19 @@ const ProjectCard = ({
           {/* Project actions */}
           <div className="absolute inset-0 flex items-center justify-center gap-3 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300">
 
-            {(id === 3 || id === 5 || id === 7) && (
+            {(id === 3 || id === 5 || id === 7 || id === 8) && (
               <button
                 type="button"
-                aria-label="View project screenshots"
+                aria-label="View project screenshots !cursor-pointer"
                 onClick={() => {
                   if (id === 3) setPictureModal(true);
                   if (id === 5) setPictureModal2(true);
                   if (id === 7) setPictureModal3(true);
+                  if (id === 8) setPictureModal4(true);
                 }}
                 className={iconButtonClass}
               >
-                <EyeIcon className="w-5 h-5" />
+                <EyeIcon className="w-5 h-5 cursor-pointer" />
               </button>
             )}
 
@@ -201,9 +211,10 @@ const ProjectCard = ({
                 <button
                   type="button"
                   onClick={() => {
-                    if (id === 1) setPictureModal(true);
-                    if (id === 3) setPictureModal2(true);
-                    if (id === 6) setPictureModal3(true);
+                    if (id === 3) setPictureModal(true);
+                    if (id === 5) setPictureModal2(true);
+                    if (id === 7) setPictureModal3(true);
+                    if (id === 8) setPictureModal4(true);
                   }}
                   className="text-xs sm:text-sm text-pink-300 hover:text-white transition-colors"
                 >

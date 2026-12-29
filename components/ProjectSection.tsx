@@ -74,7 +74,7 @@ const projectsData: Project[] = [
   },
   {
     id: 7,
-    title: "Ministry of Economy",
+    title: "Mefa",
     description:
       "An administrative platform designed to support efficient workflows and internal management.",
     image: "/images/eghtesad.png",
@@ -83,6 +83,14 @@ const projectsData: Project[] = [
   },
   {
     id: 8,
+    title: "BankYar",
+    description: "An internal banking platform built to streamline employee workflows and provide seamless access to organizational services.",
+    image: "/images/bankyarbackground.png",
+    tag: ["All", "Web"],
+    previewModal: true,
+  },
+  {
+    id: 9,
     title: "HyperMovie",
     description:
       "An online movie platform featuring movie discovery, browsing, and intuitive navigation.",

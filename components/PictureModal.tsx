@@ -15,6 +15,7 @@ interface PictureModalProps {
   onClose: () => void;
   isPanelEghtesad?: boolean;
   isOpen: boolean;
+  isBankyar?: boolean;
 }
 
 const PictureModal = ({
@@ -23,6 +24,7 @@ const PictureModal = ({
   onClose,
   isPanelEghtesad = false,
   isOpen,
+  isBankyar
 }: PictureModalProps) => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
@@ -45,7 +47,11 @@ const PictureModal = ({
         "/images/eghtesad4.png",
         "/images/eghtesad5.png",
       ]
-      : [
+      : isBankyar ? [
+        "/images/bankyar1.png",
+        "/images/bankyar2.png",
+        "/images/bankyar3.png",
+      ] : [
         "/images/cartable.png",
         "/images/cartable1.png",
         "/images/cartable2.png",
